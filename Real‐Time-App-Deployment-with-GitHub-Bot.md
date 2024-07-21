@@ -1,3 +1,6 @@
+
+![26350515](https://github.com/user-attachments/assets/2fd99e17-ea74-4528-9815-525b9057b8b6)
+
 # Introduction
 
 ## Project Overview:
@@ -144,6 +147,9 @@ To learn more about creating GitHub bot, follow these links [Building a Github A
 
 For this project, we will be using a simple python app
 
+![p-app](https://github.com/user-attachments/assets/1b2e8e95-707a-4331-8edd-d54184d61210)
+
+
 Make sure you have the latest version of Python installed
 
 ```bash
@@ -167,6 +173,9 @@ Go to `http://127.0.0.1:5000`
 ## Run app as container
 
 Write the dockerfile
+
+![p-app-2](https://github.com/user-attachments/assets/90faec76-8229-4f65-a012-2e8d3c3a80a5)
+
 
 Build your docker image 
 ```bash
@@ -326,6 +335,9 @@ Uses ngrok to expose the container to the internet.
 Comments on the pull request with the deployment status and the URL of the container.
 
 ## 2. deploy.sh Script Breakdown
+
+![p-app-3](https://github.com/user-attachments/assets/a16f7999-8583-479b-b2a8-715858b081ed)
+
 Here's an in-depth look at the deploy.sh script:
 
 a. **Environment Variables**
@@ -809,6 +821,7 @@ Test any changes or fixes in a staging environment before applying them to produ
 # Contact Information
 
 1. Team Members
+
 LadyOps - Project Lead
 Email: john.doe@example.com
 Majestic - Lead Developer
@@ -819,16 +832,19 @@ Bob Lee - QA Engineer
 Email: bob.lee@example.com
 
 2. Support
+
 Support Team
 Email: hng-team-3@slack.com
 Ticket System: hng-project-3
 Issue Reporting: Use the ticket system with detailed descriptions.
 
 3. Escalation
+
 Support Team Lead: support.lead@example.com
 Escalation Contact: Alice Johnson - alice.johnson@example.com
 
 4. Resources
+
 Help Documentation: [make bot](https://www.geeksforgeeks.org/making-a-github-bot/), [ngrok](ngrok.com), [make bot](https://docs.github.com/en/apps/creating-github-apps/writing-code-for-a-github-app/building-a-github-app-that-responds-to-webhook-events)
 
 For feedback, use ladyops.com/feedback or email majestic@example.com.
