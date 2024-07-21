@@ -392,7 +392,9 @@ fi
 # Monitoring & Logging
 
 1. Bot Server Monitoring and Logging
+
 a. Monitoring
+
 Health Checks:
 
 Implement a /health endpoint to verify server status.
@@ -403,7 +405,9 @@ Use tools like top, htop, or cloud monitoring solutions to track CPU, memory, an
 Uptime Monitoring:
 
 Employ external services like Pingdom or UptimeRobot to monitor the bot server's availability and alert you if it goes down.
+
 b. Logging
+
 Console Logging:
 
 Log key events and errors using console.log and console.error.
@@ -424,15 +428,20 @@ node server.js >> server.log 2>&1
 Centralized Logging:
 
 Use services like ELK Stack or cloud-based solutions (AWS CloudWatch, Google Cloud Logging) for centralized log management.
+
 2. deploy.sh Script Monitoring and Logging
+
 a. Monitoring
+
 Script Status:
 
 Ensure the script completes successfully and handles errors with meaningful exit codes.
 Scheduled Checks:
 
 Optionally, set up cron jobs to verify deployment status periodically.
+
 b. Logging
+
 Capture Output:
 
 Log the output and errors of the deployment script to track execution details.
@@ -453,6 +462,7 @@ if [ $? -ne 0 ]; then
 fi
 ```
 c. ngrok Monitoring
+
 Status Checks:
 
 Monitor ngrok status through its web dashboard (http://127.0.0.1:4040).
@@ -461,12 +471,14 @@ Logs:
 Access ngrok logs via the web interface or command line to track tunnel activity.
 
 3. Review and Analysis
+
 Regular Review:
 
 Periodically review logs and monitoring data to identify trends and recurring issues.
 Alerts and Notifications:
 
 Set up alerts for critical issues like deployment failures or server downtimes through email, Slack, or SMS.
+
 Performance Metrics:
 
 Track metrics such as deployment times and error rates to optimize the process and server performance.
@@ -476,7 +488,9 @@ Track metrics such as deployment times and error rates to optimize the process a
 Securing your deployment process, bot server, and associated components is crucial to protect against unauthorized access, data breaches, and other potential threats. Here's a detailed overview of security measures you should implement:
 
 1. **Securing the Bot Server**
+
 a. Authentication and Authorization
+
 Access Controls:
 
 Ensure that only authorized personnel can access the bot server. Use strong authentication methods like SSH keys and ensure proper permissions.
@@ -486,7 +500,9 @@ Store and handle bot tokens securely. Avoid hardcoding tokens in your source cod
 API Token Management:
 
 Use GitHub's personal access tokens with minimal permissions necessary for the bot. Regularly rotate tokens to mitigate the risk of compromise.
+
 b. Network Security
+
 Firewall Rules:
 
 Implement firewall rules to restrict access to your bot server. Only allow necessary ports and IP addresses.
@@ -496,7 +512,9 @@ Use HTTPS to encrypt data in transit between the bot server and GitHub. Ensure a
 Secure ngrok Configuration:
 
 Use ngrok's authentication features to restrict access to your public tunnels if sensitive data is involved. Monitor and rotate ngrok authtokens periodically.
+
 c. Server Hardening
+
 Update Software Regularly:
 
 Keep your server's operating system and software up to date with the latest security patches.
