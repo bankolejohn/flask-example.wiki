@@ -21,13 +21,13 @@ By automating your workflow, you can focus on real collaboration, instead of get
 
 To create GitHub bots using GitHub Apps, you can use the following frameworks:
 
-Probot: A Node.js framework that simplifies building GitHub Apps. It provides a robust set of tools to handle GitHub webhooks and API interactions.
+**Probot**: A Node.js framework that simplifies building GitHub Apps. It provides a robust set of tools to handle GitHub webhooks and API interactions.
 
-Octokit: GitHub's official SDK, available in multiple languages (JavaScript, Ruby, Python). It provides a straightforward way to interact with the GitHub API, suitable for building custom bots.
+**Octokit**: GitHub's official SDK, available in multiple languages (JavaScript, Ruby, Python). It provides a straightforward way to interact with the GitHub API, suitable for building custom bots.
 
-Hubot: A framework for creating bots, originally created by GitHub. While not exclusive to GitHub, it can be integrated to automate tasks within GitHub repositories.
+**Hubot**: A framework for creating bots, originally created by GitHub. While not exclusive to GitHub, it can be integrated to automate tasks within GitHub repositories.
 
-GitHub CLI: You can script bot actions using GitHub's command-line interface, though it's less common for comprehensive bot development compared to other frameworks.
+**GitHub CLI**: You can script bot actions using GitHub's command-line interface, though it's less common for comprehensive bot development compared to other frameworks.
 
 Each of these frameworks facilitates building and managing GitHub Apps, allowing you to automate and enhance your GitHub workflows effectively.
 Our GitHub Bot was created using javascript with other dependencies. 
@@ -37,18 +37,33 @@ To learn more about creating GitHub bot, follow these links [Building a Github A
 #### Objectives:
 
 **Automate Deployment**: Automatically deploy the app in an isolated Docker container upon each pull request.
-Real-Time Feedback: Provide real-time feedback by commenting on the status of the deployment.
+
+**Real-Time Feedback**: Provide real-time feedback by commenting on the status of the deployment.
+
 **URL Exposure**: Expose the URL of the deployed container using ngrok.
+
 **Tool Integration**: Seamlessly integrate ngrok, Bash scripts, and JavaScript to achieve the above goals.
+
+
 ### Tools and Technologies
+
 **GitHub Bot**: To automate deployment and comment on the status.
+
 **Docker**: For containerizing the application.
+
 **ngrok**: To expose the container's URL.
+
 **Bash Scripts**: To manage the deployment process.
+
 **JavaScript**: To facilitate bot operations and integrations.
+
+
 #### Key Features
+
 **Automated Deployment**: The GitHub bot initiates a deploy.sh script upon each pull request, building and running a Docker container for the app.
-Status Reporting: The bot comments on the pull request with the success or failure status of the deployment.
+
+**Status Reporting**: The bot comments on the pull request with the success or failure status of the deployment.
+
 **URL Exposure**: The bot uses ngrok to expose the container's URL and shares it in the pull request comments.
 
 
