@@ -1,5 +1,28 @@
 # Introduction
 
+## Project Overview:
+
+Description:
+The goal of this project is to utilize a GitHub bot to automate the deployment of an application as a Docker container on every pull request made to the repository. The bot will handle the entire deployment process, comment on the status of the deployment, and expose the container's URL using ngrok. This will be achieved through the integration of several tools including ngrok, Bash scripting, and JavaScript.
+
+Objectives:
+
+Automate Deployment: Automatically deploy the app in an isolated Docker container upon each pull request.
+Real-Time Feedback: Provide real-time feedback by commenting on the status of the deployment.
+URL Exposure: Expose the URL of the deployed container using ngrok.
+Tool Integration: Seamlessly integrate ngrok, Bash scripts, and JavaScript to achieve the above goals.
+Tools and Technologies
+GitHub Bot: To automate deployment and comment on the status.
+Docker: For containerizing the application.
+ngrok: To expose the container's URL.
+Bash Scripts: To manage the deployment process.
+JavaScript: To facilitate bot operations and integrations.
+Key Features
+Automated Deployment: The GitHub bot initiates a deploy.sh script upon each pull request, building and running a Docker container for the app.
+Status Reporting: The bot comments on the pull request with the success or failure status of the deployment.
+URL Exposure: The bot uses ngrok to expose the container's URL and shares it in the pull request comments.
+## Goals and Objectives: 
+
 # Prerequisites 
 
 # Setup Instructions
