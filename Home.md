@@ -28,11 +28,13 @@ You can also run the app as a container
 Write the dockerfile
 
 Build your docker image 
-```docker build -t <image name> .
+```bash
+docker build -t <image name> .
 ```
 
 Run your container 
-```docker run -p 5000 -d <image name>
+```bash
+docker run -p 5000 -d <image name>
 ```
 
 This runs the app locally, ensure you have your docker daemon running. You can use a tool like Docker Desktop.
