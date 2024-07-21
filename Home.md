@@ -1,3 +1,29 @@
+# Introduction
+
+# Prerequisites 
+
+# Setup Instructions
+
+# Deployment Guide
+
+# Monitoring & Logging
+
+# Secuurity
+
+# Testing
+
+# Troubleshooting
+
+# Appendicies
+
+# Contributing
+## Guidelines
+## Code of Conduct
+
+# Contact Information
+## Team Members
+## Support 
+
 Welcome to the flask-example wiki!
 Creating a GitHub Bot that deploys docker container when pull request is made. The bot also comments with the URL of the container using ngrok.
 
