@@ -23,7 +23,7 @@ python main.py
 
 Go to `http://127.0.0.1:5000`
 
-You can also run the app as a container
+## Run app as container
 
 Write the dockerfile
 
@@ -37,11 +37,13 @@ Run your container
 docker run -p 5000 -d <image name>
 ```
 
-This runs the app locally, ensure you have your docker daemon running. You can use a tool like Docker Desktop.
+To run the app locally as a container, ensure you have your docker daemon running. You can use a tool like Docker Desktop
+
+## Project Goal
 
 Our goal here is to make GitHub bot run this app as a container on every pull request made to this repo. NOt only that, the Bot also passes a comment on the status of the deloyment and exposes the url of the container. We will be using a number of tools like Ngrok, Bash Script, Javascripts to achieve this.
 
-GitHub Bots: What and Why
+### GitHub Bots: What and Why
 
 
 What are GitHub bots?
@@ -53,12 +55,28 @@ Many things: it can automatically respond to users, apply labels, close issues, 
 Why use bots?
 By automating your workflow, you can focus on real collaboration, instead of getting stuck doing boring housekeeping things.
 
+How to create GitHub Bot?
 
-In this project, we will be using GitHUb Bot to initiate a bash script - deploy.sh
+To create GitHub bots using GitHub Apps, you can use the following frameworks:
+
+Probot: A Node.js framework that simplifies building GitHub Apps. It provides a robust set of tools to handle GitHub webhooks and API interactions.
+
+Octokit: GitHub's official SDK, available in multiple languages (JavaScript, Ruby, Python). It provides a straightforward way to interact with the GitHub API, suitable for building custom bots.
+
+Hubot: A framework for creating bots, originally created by GitHub. While not exclusive to GitHub, it can be integrated to automate tasks within GitHub repositories.
+
+GitHub CLI: You can script bot actions using GitHub's command-line interface, though it's less common for comprehensive bot development compared to other frameworks.
+
+Each of these frameworks facilitates building and managing GitHub Apps, allowing you to automate and enhance your GitHub workflows effectively.
+Our GitHub Bot was created using javascript with other dependencies. 
+To learn more about creating GitHub bot, follow these links [Building a Github App](https://docs.github.com/en/apps/creating-github-apps/writing-code-for-a-github-app/building-a-github-app-that-responds-to-webhook-events) and [Making a GitHub Bot](https://www.geeksforgeeks.org/making-a-github-bot/)
+
+
+In this project, we will be using GitHub Bot to initiate a bash script - deploy.sh
 The bash script contains all our deployment process. Upon pull request, the Bot triggers or activates the script. 
 LEt's have a look at our deploy.sh script
 
-*Purpose*: Automates the process of building and running a Docker container, exposing it with ngrok, and providing a public URL.
+Purpose: Automates the process of building and running a Docker container, exposing it with ngrok, and providing a public URL.
 
 Steps:
 1. Generate a Random Port:
@@ -78,3 +96,49 @@ Steps:
 
 6. Retrieve Ngrok URL:
    - Fetches the public URL provided by ngrok for accessing the deployed service.
+
+Our deploy.sh is a very pivotal part of this project. Without it, the Bot will not be able to perform its task. One significant point to note is that the scripts eliminates the need for GitHub actions. The script contains the workflow for the deployment process.
+
+Let's look at other tools used for this project 
+
+Ngrok*
+
+*Purpose*: Exposes your local server (running in Docker) to the internet by creating a secure tunnel.
+
+*Usage*:
+- Ngrok is started by the deploy.sh script to forward requests from a public URL to your local Docker container.
+
+*Configuration*:
+- Ngrok uses a local API at http://localhost:4040/api/tunnels to provide the public URL.
+
+### *3. GitHub Webhook*
+
+*Purpose*: Sends HTTP POST requests to your server (running app.js) when specific GitHub events occur (e.g., PR opened or closed).
+
+*Setup*:
+1. *Webhook URL*: Set up the webhook in your GitHub repository settings to point to the URL provided by ngrok (e.g., http://example.ngrok.io/api/webhook).
+
+2. *Events*: Configure GitHub to trigger the webhook on PR events.
+
+### **4. GitHub Bot (app.js)**
+
+*Purpose*: Listens for GitHub webhook events, handles PR events, and interacts with the GitHub API to comment on PRs.
+
+*Key Functions*:
+1. *Initialize Octokit*:
+   - Configures GitHub App credentials and webhook secret.
+
+2. *Handle PR Events*:
+   - handlePullRequestOpened(): Deploys the container and comments on the PR with the deployment URL.
+   - handlePullRequestClosed(): Comments on the PR when it is closed without merging.
+
+3. *Middleware*:
+   - Uses @octokit/webhooks to handle incoming webhook requests from GitHub.
+
+4. *Server*:
+   - Runs an HTTP server that listens for webhook events and processes them using the defined middleware.
+
+*Environment Variables*:
+- APP_ID: GitHub App ID
+- WEBHOOK_SECRET: Secret used to validate webhook requests
+- PRIVATE_KEY_PATH: Path to the GitHub App private key
