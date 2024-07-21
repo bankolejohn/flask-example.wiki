@@ -127,6 +127,45 @@ Status Reporting: The bot comments on the pull request with the success or failu
 
 # Setup Instructions
 
+For this project, we will be using a simple python app
+
+Make sure you have the latest version of Python installed
+
+```bash
+git clone <repo-url>
+```
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running The App
+
+```bash
+python main.py
+```
+
+## Viewing The App
+
+Go to `http://127.0.0.1:5000`
+
+## Run app as container
+
+Write the dockerfile
+
+Build your docker image 
+```bash
+docker build -t <image name> .
+```
+
+Run your container 
+```bash
+docker run -p 5000 -d <image name>
+```
+
+To run the app locally as a container, ensure you have your docker daemon running. You can use a tool like Docker Desktop
+
+
 1. GitHub Bot Setup
 a. Creating the Bot
 Create a New GitHub Account for the Bot:
@@ -263,17 +302,18 @@ Create a pull request in your repository to trigger the bot and observe the depl
 
 # Deployment Guide
 
-1. Overview of the Deployment Process
+## 1. Overview of the Deployment Process
 The deployment process is triggered by a GitHub bot when a pull request is created or updated. The bot initiates a deploy.sh script that manages the entire deployment workflow. This script:
 
 Stops and removes any existing Docker containers.
 Builds and runs a new Docker container with the latest changes.
 Uses ngrok to expose the container to the internet.
 Comments on the pull request with the deployment status and the URL of the container.
-2. deploy.sh Script Breakdown
+
+## 2. deploy.sh Script Breakdown
 Here's an in-depth look at the deploy.sh script:
 
-a. Environment Variables
+a. **Environment Variables**
 The script starts by sourcing environment variables from a .env file to keep sensitive information secure and configurable.
 
 ```bash
@@ -282,7 +322,7 @@ set -a
 source .env
 set +a
 ```
-b. Defining Variables
+b. **Defining Variables**
 Variables are defined for the container name, image name, ngrok authentication token, and ngrok subdomain.
 
 ```bash
@@ -291,39 +331,39 @@ IMAGE_NAME="my_app_image"
 NGROK_AUTH_TOKEN="your_ngrok_auth_token"
 NGROK_SUBDOMAIN="your_subdomain"
 ```
-c. Stopping and Removing Existing Containers
+c. **Stopping and Removing Existing Containers**
 To avoid conflicts, the script stops and removes any existing Docker container with the same name.
 
 ```bash
 docker stop $CONTAINER_NAME || true
 docker rm $CONTAINER_NAME || true
 ```
-d. Building the Docker Image
+d. **Building the Docker Image**
 Build a new Docker image from the latest code changes.
 
 ```bash
 docker build -t $IMAGE_NAME .
 ```
-e. Running the Docker Container
+e. **Running the Docker Container**
 Start a new Docker container from the built image.
 
 ```bash
 docker run -d --name $CONTAINER_NAME $IMAGE_NAME
 ```
-f. Exposing the Container with ngrok
+f. **Exposing the Container with ngrok**
 Authenticate ngrok and expose the Docker container using the specified subdomain.
 
 ```bash
 ngrok authtoken $NGROK_AUTH_TOKEN
 ngrok http --subdomain=$NGROK_SUBDOMAIN 80
 ```
-g. Retrieving and Sharing the Public URL
+g. **Retrieving and Sharing the Public URL**
 Get the public URL provided by ngrok and prepare it for inclusion in the pull request comment.
 
 ```bash
 NGROK_URL=$(curl -s http://127.0.0.1:4040/api/tunnels | jq -r '.tunnels[0].public_url')
 ```
-h. Commenting on the Pull Request
+h. **Commenting on the Pull Request**
 Post a comment on the pull request with the status of the deployment and the URL of the deployed container. Handle any errors and provide appropriate feedback.
 
 ```bash
@@ -334,9 +374,169 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 ```
-Monitoring & Logging
+# Monitoring & Logging
 
-# Secuurity
+1. Bot Server Monitoring and Logging
+a. Monitoring
+Health Checks:
+
+Implement a /health endpoint to verify server status.
+Example: app.get('/health', (req, res) => res.send('Bot server is healthy'));
+Resource Usage:
+
+Use tools like top, htop, or cloud monitoring solutions to track CPU, memory, and disk usage.
+Uptime Monitoring:
+
+Employ external services like Pingdom or UptimeRobot to monitor the bot server's availability and alert you if it goes down.
+b. Logging
+Console Logging:
+
+Log key events and errors using console.log and console.error.
+javascript
+```bash
+app.post('/webhook', (req, res) => {
+  console.log(`Received event: ${JSON.stringify(req.body)}`);
+  // Execution logic...
+  if (error) console.error(`Error: ${error.message}`);
+});
+```
+Persistent Logging:
+
+Redirect logs to a file for historical tracking.
+```bash
+node server.js >> server.log 2>&1
+```
+Centralized Logging:
+
+Use services like ELK Stack or cloud-based solutions (AWS CloudWatch, Google Cloud Logging) for centralized log management.
+2. deploy.sh Script Monitoring and Logging
+a. Monitoring
+Script Status:
+
+Ensure the script completes successfully and handles errors with meaningful exit codes.
+Scheduled Checks:
+
+Optionally, set up cron jobs to verify deployment status periodically.
+b. Logging
+Capture Output:
+
+Log the output and errors of the deployment script to track execution details.
+```bash
+LOGFILE="deploy.log"
+exec > >(tee -a ${LOGFILE}) 2>&1
+
+echo "Starting deployment..."
+# Deployment commands...
+```
+Error Handling:
+
+Log and report errors if they occur during the deployment.
+```bash
+if [ $? -ne 0 ]; then
+    curl -X POST -H "Authorization: token $GITHUB_TOKEN" -d '{"body":"Deployment failed."}' $GITHUB_API_URL
+    exit 1
+fi
+```
+c. ngrok Monitoring
+Status Checks:
+
+Monitor ngrok status through its web dashboard (http://127.0.0.1:4040).
+Logs:
+
+Access ngrok logs via the web interface or command line to track tunnel activity.
+
+3. Review and Analysis
+Regular Review:
+
+Periodically review logs and monitoring data to identify trends and recurring issues.
+Alerts and Notifications:
+
+Set up alerts for critical issues like deployment failures or server downtimes through email, Slack, or SMS.
+Performance Metrics:
+
+Track metrics such as deployment times and error rates to optimize the process and server performance.
+
+# Security
+
+Securing your deployment process, bot server, and associated components is crucial to protect against unauthorized access, data breaches, and other potential threats. Here's a detailed overview of security measures you should implement:
+
+1. **Securing the Bot Server**
+a. Authentication and Authorization
+Access Controls:
+
+Ensure that only authorized personnel can access the bot server. Use strong authentication methods like SSH keys and ensure proper permissions.
+Bot Access Tokens:
+
+Store and handle bot tokens securely. Avoid hardcoding tokens in your source code. Use environment variables or secure vault services to manage sensitive tokens.
+API Token Management:
+
+Use GitHub's personal access tokens with minimal permissions necessary for the bot. Regularly rotate tokens to mitigate the risk of compromise.
+b. Network Security
+Firewall Rules:
+
+Implement firewall rules to restrict access to your bot server. Only allow necessary ports and IP addresses.
+Encryption:
+
+Use HTTPS to encrypt data in transit between the bot server and GitHub. Ensure all communications are secure.
+Secure ngrok Configuration:
+
+Use ngrok's authentication features to restrict access to your public tunnels if sensitive data is involved. Monitor and rotate ngrok authtokens periodically.
+c. Server Hardening
+Update Software Regularly:
+
+Keep your server's operating system and software up to date with the latest security patches.
+Minimize Installed Packages:
+
+Install only necessary software and services to reduce the attack surface.
+Intrusion Detection:
+
+Implement intrusion detection systems (IDS) to monitor for unusual activities or potential breaches.
+
+2. **Securing the deploy.sh Script**
+a. Sensitive Data Handling
+Environment Variables:
+
+Store sensitive information such as API keys, tokens, and passwords in environment variables rather than hardcoding them in the script.
+Secrets Management:
+
+Use secrets management tools (e.g., AWS Secrets Manager, HashiCorp Vault) to securely store and retrieve sensitive data.
+b. Script Security
+Permission Management:
+
+Ensure that only authorized users can execute the deploy.sh script. Set appropriate file permissions (e.g., chmod 700 deploy.sh).
+Input Validation:
+
+Validate and sanitize any inputs to the script to prevent injection attacks or unauthorized commands.
+Error Handling:
+
+Implement error handling and logging within the script to avoid disclosing sensitive information in error messages.
+
+3. **Securing GitHub Integrations**
+a. GitHub Webhook Security
+Secret Tokens:
+
+Use secret tokens in webhooks to validate requests. Verify that incoming webhook payloads are genuinely from GitHub.
+IP Whitelisting:
+
+Restrict incoming requests to known IP addresses of GitHub's servers if possible.
+b. Repository Security
+Access Controls:
+
+Use repository access controls to manage who can view or modify the repository. Regularly review and update access permissions.
+Branch Protection:
+
+Implement branch protection rules to prevent unauthorized changes and ensure that all pull requests are reviewed before merging.
+Audit Logs:
+
+Monitor and review audit logs in GitHub to track changes and access to the repository.
+
+4. **General Best Practices**
+a. Regular Security Audits
+Conduct regular security audits and vulnerability assessments to identify and address potential weaknesses.
+b. Incident Response Plan
+Develop and maintain an incident response plan to quickly address and recover from security breaches or incidents.
+c. Training and Awareness
+Ensure that all team members are aware of security best practices and are trained to recognize and handle potential security threats.
 
 # Testing
 
@@ -346,11 +546,32 @@ Monitoring & Logging
 
 # Contributing
 ## Guidelines
-## Code of Conduct
 
 # Contact Information
-## Team Members
-## Support 
+
+1. Team Members
+LadyOps - Project Lead
+Email: john.doe@example.com
+Majestic - Lead Developer
+Email: jane.smith@example.com
+John - Operations Manager
+Email: bankolejohn@gmail.com
+Bob Lee - QA Engineer
+Email: bob.lee@example.com
+
+2. Support
+Support Team
+Email: hng-team-3@slack.com
+Ticket System: hng-project-3
+Issue Reporting: Use the ticket system with detailed descriptions.
+
+3. Escalation
+Support Team Lead: support.lead@example.com
+Escalation Contact: Alice Johnson - alice.johnson@example.com
+
+4. Resources
+Help Documentation: [make bot](https://www.geeksforgeeks.org/making-a-github-bot/), [ngrok](ngrok.com)
+For feedback, use example.com/feedback or email feedback@example.com.
 
 Welcome to the flask-example wiki!
 Creating a GitHub Bot that deploys docker container when pull request is made. The bot also comments with the URL of the container using ngrok.
