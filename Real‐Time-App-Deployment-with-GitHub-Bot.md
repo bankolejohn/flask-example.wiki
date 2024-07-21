@@ -156,7 +156,7 @@ Create a Server Script:
 
 Write a simple server script (e.g., using Node.js and Express) to listen for webhook events and trigger the deployment script.
 javascript
-Copy code
+```bash
 // server.js
 const express = require('express');
 const bodyParser = require('body-parser');
@@ -187,6 +187,8 @@ app.post('/webhook', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+```
+
 2. Local Development Setup
 a. Environment Setup
 Install Docker:
@@ -201,49 +203,55 @@ Environment Variables:
 
 Create a .env file to store environment variables used in your scripts.
 makefile
-Copy code
+```
 GITHUB_TOKEN=your_github_token
 NGROK_AUTH_TOKEN=your_ngrok_auth_token
 GITHUB_API_URL=https://api.github.com/repos/your_username/your_repo
+```
 Script Configuration:
 
 Ensure your deploy.sh script uses the variables from the .env file.
-bash
-Copy code
+```bash
 #!/bin/bash
 set -a
 source .env
 set +a
-
-# Variables
-CONTAINER_NAME="my_app_container"
+```
+Variables
+```CONTAINER_NAME="my_app_container"
 IMAGE_NAME="my_app_image"
 NGROK_SUBDOMAIN="your_subdomain"
-
-# Stop and remove any existing container
+```
+Stop and remove any existing container
+```bash
 docker stop $CONTAINER_NAME || true
 docker rm $CONTAINER_NAME || true
-
-# Build the Docker image
+```
+Build the Docker image
+```bash
 docker build -t $IMAGE_NAME .
-
-# Run the Docker container
+```
+Run the Docker container
+```bash
 docker run -d --name $CONTAINER_NAME $IMAGE_NAME
-
-# Expose the container using ngrok
+```
+Expose the container using ngrok
+```bash
 ngrok http --subdomain=$NGROK_SUBDOMAIN 80
 
-# Get the public URL
+Get the public URL
+```bash
 NGROK_URL=$(curl -s http://127.0.0.1:4040/api/tunnels | jq -r '.tunnels[0].public_url')
-
-# Comment on the GitHub pull request
-curl -X POST -H "Authorization: token $GITHUB_TOKEN" -d '{"body":"Deployment successful! Access your app at '$NGROK_URL'"}' $GITHUB_API_URL
-
-# Handle errors
-if [ $? -ne 0 ]; then
+```
+Comment on the GitHub pull request
+```curl -X POST -H "Authorization: token $GITHUB_TOKEN" -d '{"body":"Deployment successful! Access your app at '$NGROK_URL'"}' $GITHUB_API_URL
+```
+Handle errors
+```if [ $? -ne 0 ]; then
     curl -X POST -H "Authorization: token $GITHUB_TOKEN" -d '{"body":"Deployment failed."}' $GITHUB_API_URL
     exit 1
 fi
+```
 c. Running the Application
 Start the Server:
 
@@ -268,66 +276,65 @@ Here's an in-depth look at the deploy.sh script:
 a. Environment Variables
 The script starts by sourcing environment variables from a .env file to keep sensitive information secure and configurable.
 
-bash
-Copy code
+```bash
 #!/bin/bash
 set -a
 source .env
 set +a
+```
 b. Defining Variables
 Variables are defined for the container name, image name, ngrok authentication token, and ngrok subdomain.
 
-bash
-Copy code
+```bash
 CONTAINER_NAME="my_app_container"
 IMAGE_NAME="my_app_image"
 NGROK_AUTH_TOKEN="your_ngrok_auth_token"
 NGROK_SUBDOMAIN="your_subdomain"
+```
 c. Stopping and Removing Existing Containers
 To avoid conflicts, the script stops and removes any existing Docker container with the same name.
 
-bash
-Copy code
+```bash
 docker stop $CONTAINER_NAME || true
 docker rm $CONTAINER_NAME || true
+```
 d. Building the Docker Image
 Build a new Docker image from the latest code changes.
 
-bash
-Copy code
+```bash
 docker build -t $IMAGE_NAME .
+```
 e. Running the Docker Container
 Start a new Docker container from the built image.
 
-bash
-Copy code
+```bash
 docker run -d --name $CONTAINER_NAME $IMAGE_NAME
+```
 f. Exposing the Container with ngrok
 Authenticate ngrok and expose the Docker container using the specified subdomain.
 
-bash
-Copy code
+```bash
 ngrok authtoken $NGROK_AUTH_TOKEN
 ngrok http --subdomain=$NGROK_SUBDOMAIN 80
+```
 g. Retrieving and Sharing the Public URL
 Get the public URL provided by ngrok and prepare it for inclusion in the pull request comment.
 
-bash
-Copy code
+```bash
 NGROK_URL=$(curl -s http://127.0.0.1:4040/api/tunnels | jq -r '.tunnels[0].public_url')
+```
 h. Commenting on the Pull Request
 Post a comment on the pull request with the status of the deployment and the URL of the deployed container. Handle any errors and provide appropriate feedback.
 
-bash
-Copy code
+```bash
 curl -X POST -H "Authorization: token $GITHUB_TOKEN" -d '{"body":"Deployment successful! Access your app at '$NGROK_URL'"}' $GITHUB_API_URL
 
 if [ $? -ne 0 ]; then
     curl -X POST -H "Authorization: token $GITHUB_TOKEN" -d '{"body":"Deployment failed."}' $GITHUB_API_URL
     exit 1
 fi
-
-# Monitoring & Logging
+```
+Monitoring & Logging
 
 # Secuurity
 
