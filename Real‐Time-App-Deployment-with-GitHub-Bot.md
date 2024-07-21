@@ -70,8 +70,8 @@ To learn more about creating GitHub bot, follow these links [Building a Github A
 # Prerequisites 
 
 1. **deploy.sh Script**
-2. *Ngrok*
-3. *GitHub Webhook*
+2. **Ngrok**
+3. **GitHub Webhook**
 4. **GitHub Bot (app.js)**
 
 ### **1. deploy.sh Script**
